@@ -644,9 +644,8 @@ bool WrappedMTLDevice::EndFrameCapture(DeviceOwnedWindow devWnd)
     mtlCommandBuffer->commit();
     mtlCommandBuffer->waitUntilCompleted();
 
-    fp.len = (uint32_t)mtlCpuPixelBuffer->length();
-    fp.data = new uint8_t[fp.len];
-    memcpy(fp.data, mtlCpuPixelBuffer->contents(), fp.len);
+    fp.pixels.resize((size_t)mtlCpuPixelBuffer->length());
+    memcpy(fp.pixels.data(), mtlCpuPixelBuffer->contents(), fp.len);
 
     mtlCpuPixelBuffer->release();
 
